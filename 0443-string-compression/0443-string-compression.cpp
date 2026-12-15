@@ -1,30 +1,39 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
 
 class Solution {
 public:
     int compress(vector<char>& chars) {
-        int n = chars.size();
-        int write = 0;
+        vector<char> ans;
+        int count = 1;
+        int i = 0;
+        int j = 1;
 
-        for (int i = 0; i < n; ) {
-            char ch = chars[i];
-            int count = 0;
+        while (i < (int)chars.size()) {
 
-            while (i < n && chars[i] == ch) {
+            if (j < (int)chars.size() && chars[i] == chars[j]) {
                 count++;
                 i++;
-            }
+                j++;
+            } else {
 
-            chars[write++] = ch;
-
-            if (count > 1) {
-                string s = to_string(count);
-
-                for (char c : s) {
-                    chars[write++] = c;
+                ans.push_back(chars[i]);
+                if (count > 1) {
+                    string cntStr = to_string(count);
+                    for (char c : cntStr) {
+                        ans.push_back(c);
+                    }
                 }
+
+                count = 1;
+                i++;
+                j++;
             }
         }
 
-        return write;
+        chars = ans;
+        return ans.size();
     }
 };
