@@ -1,34 +1,26 @@
 class Solution {
 public:
-    bool BinarySearch(vector<int> &matrix , int target){
-        int start = 0 ;
-        int end = matrix.size()-1;
-        int mid = start+(end-start)/2;
-        while(start<=end){
-            if(matrix[mid] == target){
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        int row = matrix.size();
+        int col = matrix[0].size();
+
+        int rowIndex = 0 ;
+        int colIndex = col - 1 ;
+
+        while(rowIndex <row && colIndex>=0){
+            int element = matrix[rowIndex][colIndex];
+            if(element == target){
                 return 1 ;
             }
 
-            else if (matrix[mid] < target){
-                start = mid + 1;
+            else if(element < target){
+                rowIndex++;
             }
 
             else{
-                end = mid - 1;
+                colIndex--;
             }
-        mid = start + (end - start)/2;
         }
-    return 0 ;
-
-    }
-        bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int row = matrix.size();
-
-        for(int i = 0; i < row; i++) {
-            if(BinarySearch(matrix[i], target))
-                return true;
-        }
-
-        return false;
+    return 0;
     }
 };
